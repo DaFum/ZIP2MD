@@ -25,7 +25,16 @@ ZIP2MD ist eine moderne Web-App, mit der Sie eine ZIP-Datei im Browser entpacken
 
 ## Single-File-Version
 
-`zip2md.html` ist ein vollständig eigenständiges Build: Alle Styles, Scripts und Bibliotheken (JSZip, marked) sind inline eingebettet. Die Datei funktioniert **offline** — einfach im Browser öffnen, keine Netzwerkzugriffe, keine weiteren Dateien nötig. (System-Schriften anstelle von Webfonts.)
+`zip2md.html` ist ein vollständig eigenständiges Build: Alle Styles, Scripts und Bibliotheken (JSZip, marked, DOMPurify) sind inline eingebettet. Die Datei funktioniert **offline** — einfach im Browser öffnen, keine Netzwerkzugriffe, keine weiteren Dateien nötig. (System-Schriften anstelle von Webfonts.)
+
+`zip2md.html` wird aus den Quellen **generiert** und nicht manuell editiert. Nach jeder Änderung an `index.html`, `css/` oder `js/`:
+
+```bash
+node scripts/build-single-file.js          # zip2md.html neu generieren
+node scripts/build-single-file.js --check  # Sync prüfen (Exit 1 bei veraltetem Stand, für CI geeignet)
+```
+
+Das Skript benötigt keine Dependencies und keinen Netzwerkzugriff; die Bibliotheken sind in `vendor/` gepinnt (Details: `vendor/README.md`).
 
 ## Verwendung
 
