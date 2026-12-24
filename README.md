@@ -1,0 +1,63 @@
+# ZIP2MD
+
+**100 % clientseitige ZIP-zu-Markdown Konvertierung.**
+
+ZIP2MD ist eine moderne Web-App, mit der Sie eine ZIP-Datei im Browser entpacken, Dateien filtern und alle ausgewählten Inhalte als strukturiertes Markdown-Dokument exportieren können. Alle Verarbeitung erfolgt lokal — es werden keine Daten an einen Server gesendet.
+
+## Features
+
+- **Drag & Drop Upload** für ZIP-Dateien
+- **Interaktiver Dateibaum** mit Checkboxen (einzeln & pro Ordner)
+- **Automatische Binär-Erkennung** (Bilder, PDFs, Archive, Null-Byte-Prüfung)
+- **Smart-Ignore-Filter** (node_modules, .git, dist, Lockfiles, etc.)
+- **Konfigurierbare Filter** (Dateiname, Max. Dateigröße)
+- **Markdown-Generierung** mit:
+  - Optionalem Header (Archivname, Dateianzahl, Zeitstempel)
+  - ASCII-Verzeichnisbaum
+  - Automatischem Sprach-Erkennung für Code-Blocks
+  - Sichere Code-Fence-Logik (4 Backticks bei eingebetteten ``` )
+- **Live-Telemetrie** (Dateien, Größe, Zeilen, LLM-Token-Schätzung)
+- **Doppelansicht** (Raw Markdown & gerenderte Vorschau)
+- **Copy & Download** als .md-Datei
+- **Beispiel-ZIP** zum sofortigen Testen
+- **Dark Developer Theme** (Obsidian/Smaragdgrün)
+- **Responsiv** mit Mobile-Tabs
+
+## Verwendung
+
+1. Öffnen Sie `index.html` im Browser (kein Server oder Build-Schritt nötig)
+2. Laden Sie eine ZIP-Datei per Drag & Drop oder klicken Sie auf „Beispiel-ZIP"
+3. Filtern Sie Dateien im linken Dateibaum
+4. Passen Sie die Markdown-Optionen in der Toolbar an
+5. Kopieren oder laden Sie das generierte Markdown herunter
+
+## Technik
+
+- **Reines HTML/CSS/JavaScript** — kein Framework, kein Build-Schritt
+- [JSZip](https://stuk.github.io/jszip/) für clientseitige ZIP-Verarbeitung
+- [Marked](https://marked.js.org/) für Markdown-Rendering
+- Inter/Font via Google Fonts
+
+## Projektstruktur
+
+```
+zip2md/
+├── index.html          # Haupt-HTML
+├── css/
+│   └── styles.css      # Dark Theme Styles
+├── js/
+│   ├── utils.js        # Hilfsfunktionen (Formatierung, Erkennung, etc.)
+│   ├── zip-handler.js  # ZIP-Extraktion & Binär-Erkennung
+│   ├── markdown-generator.js  # Markdown-Generierung
+│   ├── file-tree.js    # Interaktiver Dateibaum
+│   └── app.js          # Haupt-Anwendungslogik
+└── README.md
+```
+
+## Datenschutz
+
+Alle Verarbeitung erfolgt **100 % lokal im Browser**. Es werden keine Dateien hochgeladen, keine Tracking-Cookies gesetzt und keine externe API aufgerufen (abgesehen vom initialen Laden der CDN-Bibliotheken).
+
+## Lizenz
+
+MIT
