@@ -2,6 +2,19 @@
    ZIP2MD — Main Application
    ============================================ */
 
+// Sanitizing rules for the rendered preview:
+// DOMPurify removes scripts/active content by default; the blocklist additionally
+// prevents network loads (images, iframes, styles, src attributes) so that
+// archive-controlled content can never become active or remote page content.
+const PREVIEW_PURIFY_CONFIG = {
+  FORBID_TAGS: [
+    'img', 'iframe', 'frame', 'frameset', 'object', 'embed', 'link', 'meta',
+    'style', 'form', 'input', 'button', 'textarea', 'select', 'option',
+    'audio', 'video', 'source', 'track', 'svg', 'math',
+  ],
+  FORBID_ATTR: ['src', 'srcset', 'style', 'background', 'poster'],
+};
+
 const App = {
   currentView: 'raw',
   currentMarkdown: '',
@@ -350,10 +363,25 @@ const App = {
       d.markdownRaw.classList.remove('hidden');
       d.markdownPreview.classList.add('hidden');
     } else {
-      d.markdownPreview.innerHTML = marked.parse(this.currentMarkdown);
+      this.renderPreview();
       d.markdownRaw.classList.add('hidden');
       d.markdownPreview.classList.remove('hidden');
     }
+  },
+
+  /**
+   * Render the markdown preview as sanitized HTML.
+   * Fail-safe: if the sanitizer is unavailable, show plain text instead.
+   */
+  renderPreview() {
+    const d = this.dom;
+    if (typeof DOMPurify === 'undefined') {
+      d.markdownPreview.textContent = this.currentMarkdown;
+      Utils.toast('Vorschau ohne Sanitizer — bitte Raw-Ansicht nutzen', 'error');
+      return;
+    }
+    const html = marked.parse(this.currentMarkdown);
+    d.markdownPreview.innerHTML = DOMPurify.sanitize(html, PREVIEW_PURIFY_CONFIG);
   },
 
   /**
