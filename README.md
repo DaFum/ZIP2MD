@@ -23,9 +23,13 @@ ZIP2MD ist eine moderne Web-App, mit der Sie eine ZIP-Datei im Browser entpacken
 - **Dark Developer Theme** (Obsidian/Smaragdgrün)
 - **Responsiv** mit Mobile-Tabs
 
+## Single-File-Version
+
+`zip2md.html` ist ein vollständig eigenständiges Build: Alle Styles, Scripts und Bibliotheken (JSZip, marked) sind inline eingebettet. Die Datei funktioniert **offline** — einfach im Browser öffnen, keine Netzwerkzugriffe, keine weiteren Dateien nötig. (System-Schriften anstelle von Webfonts.)
+
 ## Verwendung
 
-1. Öffnen Sie `index.html` im Browser (kein Server oder Build-Schritt nötig)
+1. Öffnen Sie `index.html` im Browser (kein Server oder Build-Schritt nötig) oder nutzen Sie die Single-File-Version `zip2md.html`
 2. Laden Sie eine ZIP-Datei per Drag & Drop oder klicken Sie auf „Beispiel-ZIP"
 3. Filtern Sie Dateien im linken Dateibaum
 4. Passen Sie die Markdown-Optionen in der Toolbar an
