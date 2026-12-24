@@ -62,6 +62,8 @@ zip2md/
 
 Alle Verarbeitung erfolgt **100 % lokal im Browser**. Es werden keine Dateien hochgeladen, keine Tracking-Cookies gesetzt und keine externe API aufgerufen (abgesehen vom initialen Laden der CDN-Bibliotheken).
 
+Die HTML-Vorschau wird mit **DOMPurify** gesäubert: Skripte und aktive Inhalte werden entfernt, und eine Tag-/Attribut-Blockliste verhindert das Nachladen von Ressourcen (Bilder, iframes, Styles, `src`-Attribute) — die Offline-Guarantee gilt auch für die Vorschau.
+
 ## Lizenz
 
 MIT

@@ -104,13 +104,16 @@ const MarkdownGenerator = {
   },
 
   /**
-   * Determine a safe code fence: use 4 backticks if content contains triple backticks
+   * Determine a safe code fence: always longer than any backtick run in the
+   * content, so embedded fences (``` or longer) can never close the block early.
    */
   getSafeFence(content) {
-    if (content.includes('```')) {
-      return '````';
+    const runs = content.match(/`+/g) || [];
+    let maxRun = 0;
+    for (const run of runs) {
+      if (run.length > maxRun) maxRun = run.length;
     }
-    return '```';
+    return '`'.repeat(Math.max(3, maxRun + 1));
   },
 
   /**
